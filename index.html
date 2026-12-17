@@ -103,14 +103,26 @@ body:not(.land) .cls{flex-direction:column}#clsD{min-height:calc(15*var(--u)*1.2
 #title .btn{width:min(70vw,calc(150*var(--u)))}#title .cred{margin-top:calc(8*var(--u));font-size:calc(15*var(--u)*.6);color:#5d5344;max-width:calc(330*var(--u));line-height:1.3}
 body.land #title{flex-direction:row;flex-wrap:wrap;align-content:center;gap:calc(3*var(--u)) calc(5*var(--u))}body.land #title h1,body.land #title .tl{flex-basis:100%}body.land #title .cred{flex-basis:100%;max-width:none;padding:0 14vw;margin-top:calc(5*var(--u))}body.land #title h1 br{display:none}body.land #title .btn{width:auto;min-width:calc(84*var(--u));margin:0}body.land #title .tl{margin-bottom:calc(4*var(--u))}
 #load{position:fixed;inset:0;z-index:30;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:calc(8*var(--u));font-family:OH;font-size:calc(16*var(--u));color:var(--gold)}#load.show{display:flex}
-#load .lb{width:min(60vw,calc(200*var(--u)));height:calc(6*var(--u));background:#0e0a07;border:1px solid #5a4728;box-shadow:inset 0 0 0 1px #000}#loadF{height:100%;width:0;background:linear-gradient(90deg,#6a2a10,#d8a040);transition:width .3s}
-#load .lsun{position:absolute;inset:0;margin:auto;width:min(70vh,60vw);height:min(70vh,60vw);background:url(art/sun_eaten.jpg) center/cover;border-radius:50%;opacity:.35;image-rendering:pixelated;animation:lsp 90s linear infinite}@keyframes lsp{to{transform:rotate(360deg)}}#load>div:not(.lsun){position:relative}#load .ldt{font-family:OL;font-size:calc(30*var(--u));text-shadow:0 0 calc(12*var(--u)) #000,0 2px 0 #000}#loadT{font-family:OT;font-size:calc(12*var(--u));color:#a89878;text-shadow:0 1px 0 #000}
-#wait{position:fixed;z-index:29;right:calc(14px + var(--sar));bottom:calc(12px + var(--sab));font-family:OH;font-size:calc(13*var(--u));color:#c9a85a;opacity:0;transition:opacity .3s;pointer-events:none}#wait.show{opacity:1;animation:mkp 1.2s infinite}
+#load .lb{width:min(60vw,calc(200*var(--u)));height:calc(6*var(--u));background:#0e0a07;border:1px solid #5a4728;box-shadow:inset 0 0 0 1px #000}
+#load .lsun{position:absolute;inset:0;margin:auto;width:min(70vh,60vw);height:min(70vh,60vw);background:url(art/sun_eaten.jpg) center/cover;border-radius:50%;opacity:.35;image-rendering:pixelated;animation:lsp 90s linear infinite}@keyframes lsp{to{transform:rotate(360deg)}}#load .ldt{font-family:OL;font-size:calc(30*var(--u));text-shadow:0 0 calc(12*var(--u)) #000,0 2px 0 #000}#loadT{font-family:OT;font-size:calc(12*var(--u));color:#a89878;text-shadow:0 1px 0 #000}
+
 #fade{position:fixed;inset:0;background:#000;z-index:15;pointer-events:none;opacity:1}
 .modal h2,#modal h2{background:url(ui/fret.png) left center/auto calc(10*var(--u)) no-repeat,url(ui/fret.png) right center/auto calc(10*var(--u)) no-repeat;image-rendering:pixelated}
 #load .lb{position:relative}#load .lb::before{content:'';position:absolute;left:0;right:0;top:calc(-12*var(--u));height:calc(9*var(--u));background:url(ui/fret.png) center/auto 100% repeat-x;image-rendering:pixelated;opacity:.7}#loadT{margin-top:calc(2*var(--u))}
 body.land.choosing #sub{left:calc(8px + var(--sal));transform:none;width:min(48vw,calc(300*var(--u)))}
 .mk.edge:not(.el){left:auto!important;right:0;transform:translate(0,-50%)}
+.wm{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;image-rendering:pixelated;filter:brightness(.5) saturate(.85)}.wm::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,#0000 25%,#000d 95%),linear-gradient(#0008,#0000 30%,#0000 60%,#000c)}
+#load{gap:calc(6*var(--u))}#load>*:not(.wm){position:relative}#load .lsun,#load .lb{display:none}
+.sn{display:flex;align-items:stretch;height:calc(28*var(--u));width:min(72vw,calc(330*var(--u)));filter:drop-shadow(0 calc(2*var(--u)) 0 #000) drop-shadow(0 0 calc(6*var(--u)) #000)}.sn i{display:block;flex:none;image-rendering:pixelated;background-size:auto 100%}.sn .t{width:calc(22*var(--u));background-image:url(ui/sn_tail.png)}.sn .b{width:0;background-image:url(ui/sn_body.png);background-repeat:repeat-x;transition:width .5s steps(8)}.sn .h{width:calc(36*var(--u));background-image:url(ui/sn_head.png);animation:snb .7s steps(2) infinite}@keyframes snb{50%{transform:translateY(calc(-1*var(--u)))}}
+.wh{width:calc(26*var(--u));height:calc(26*var(--u));image-rendering:pixelated;animation:whs 2.4s steps(24) infinite;filter:drop-shadow(0 0 calc(5*var(--u)) #000)}@keyframes whs{to{transform:rotate(360deg)}}
+.lrow{display:flex;align-items:center;gap:calc(7*var(--u))}
+#wait{position:fixed;inset:0;z-index:29;background:#000;display:none;flex-direction:column;align-items:center;justify-content:flex-end;gap:calc(5*var(--u));padding-bottom:calc(18px + var(--sab));pointer-events:none}#wait.show{display:flex}#wait>*:not(.wm){position:relative}#wait .wh{width:calc(40*var(--u));height:calc(40*var(--u))}#waitT{font-family:OL;font-size:calc(22*var(--u));color:var(--gold);text-shadow:0 2px 0 #000,0 0 calc(10*var(--u)) #000}
+#subT{font-size:calc(1em*var(--ts,1))}.copt b{zoom:var(--ts,1)}
+#sub.wait::after{content:'';position:absolute;right:calc(3*var(--u));bottom:calc(2*var(--u));width:calc(12*var(--u));height:calc(12*var(--u));background:url(ui/k_r.png) center/100% no-repeat;transform:rotate(90deg);animation:mkb 1s ease-in-out infinite;image-rendering:pixelated}
+.rc{margin:calc(4*var(--u)) 0}.rc>div{display:flex;justify-content:space-between;gap:calc(10*var(--u));padding:calc(2*var(--u)) 0;border-bottom:1px solid #3a2c1a}.rc span{font-family:OH;color:var(--gold);white-space:nowrap}.rc b{font-weight:normal;text-align:right}
+.jr.lg p{margin:0 0 calc(4*var(--u))}.sl .btn,.sl2 .btn{text-align:left}.sl .btn b{display:block;font-weight:normal}.sl .btn small{display:block}.sl2{max-height:36vh;overflow-y:auto}.btn.sm{margin:0;padding:0 calc(6*var(--u))}
+#modal .panel{max-height:96vh;overflow-y:auto}
+.sn{position:relative;padding:0 calc(4*var(--u))}.sn::before{content:'';position:absolute;left:0;right:0;top:36%;height:44%;background:#0a0806c0;box-shadow:inset 0 calc(2*var(--u)) 0 #000,0 1px 0 #6a543060;border-radius:calc(2*var(--u))}.sn i{position:relative}
 </style></head>
 <body data-hud="none">
 <canvas id="gl"></canvas><canvas id="ov"></canvas><div id="touch"></div>
@@ -129,8 +141,8 @@ body.land.choosing #sub{left:calc(8px + var(--sal));transform:none;width:min(48v
 <div id="sub"><canvas id="subH" width="160" height="192" style="display:none"></canvas><img id="subP" alt=""><div><div id="subN"></div><div id="subT"></div></div></div>
 <div id="banner"></div><div id="toast"></div><div id="choice"></div><div id="tut" class="panel"></div><div id="modal"></div>
 <div id="title"><h1>The Obsidian <br>Sun</h1><div class="tl">The first night</div>
- <div class="btn" id="tCont">Continue</div><div class="btn" id="tNew">Begin</div><div class="btn" id="tHow">How to play</div><div class="btn" id="tSnd">Sound</div></div>
-<div id="load" class="show"><div class="lsun"></div><div class="ldt">The Obsidian Sun</div><div class="lb"><div id="loadF"></div></div><div id="loadT">Loading</div></div><div id="wait">Loading</div>
+ <div class="btn" id="tCont">Continue</div><div class="btn" id="tNew">Begin</div><div class="btn" id="tSav">Saves</div><div class="btn" id="tHow">How to play</div><div class="btn" id="tSnd">Settings</div></div>
+<div id="load" class="show"><div class="wm"></div><div class="ldt">The Obsidian Sun</div><div class="sn"><i class="t"></i><i class="b" id="loadF"></i><i class="h"></i></div><div class="lrow"><img class="wh" src="ui/wheel.png" alt=""><span id="loadT">Loading</span></div></div><div id="wait"><div class="wm"></div><img class="wh" src="ui/wheel.png" alt=""><div id="waitT"></div></div>
 <div id="fade"></div>
 <div id="lock" style="position:fixed;inset:0;z-index:99999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:OL,Georgia,serif;color:#c9a35a">
 <div style="font-size:34px;letter-spacing:2px">The Obsidian Sun</div>
